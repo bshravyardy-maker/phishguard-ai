@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PhishGuard AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 340px; background: #0A0F1E; color: #E2E8F0; font-family: 'Segoe UI', sans-serif; }
+    .header {
+      background: #0D1526; padding: 12px 16px;
+      border-bottom: 2px solid #00D4FF;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo { font-size: 1rem; font-weight: 700; }
+    .badge { font-size: 0.65rem; background: #00D4FF22; color: #00D4FF; border: 1px solid #00D4FF; border-radius: 4px; padding: 2px 6px; }
+    .current-url { padding: 12px 16px; background: #111827; border-bottom: 1px solid #1E293B; }
+    .url-label { font-size: 0.7rem; color: #64748B; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .url-text { font-size: 0.8rem; color: #94A3B8; word-break: break-all; }
+    .scan-section { padding: 16px; }
+    .scan-btn {
+      width: 100%; padding: 10px; background: #00D4FF; color: #0A0F1E;
+      font-weight: 700; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    }
+    .scan-btn:disabled { opacity: 0.4; }
+    .result { margin-top: 12px; padding: 12px; border-radius: 8px; border: 1px solid; }
+    .verdict { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+    .explanation { font-size: 0.78rem; color: #94A3B8; line-height: 1.5; margin-bottom: 8px; }
+    .flags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .flag { background: #FF475722; border: 1px solid #FF475766; color: #FF4757; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; }
+    .input-row { margin-top: 12px; }
+    .custom-input { width: 100%; background: #111827; border: 1px solid #334155; color: #E2E8F0; border-radius: 6px; padding: 8px; font-size: 0.8rem; outline: none; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span>🛡️</span>
+    <span class="logo">PhishGuard AI</span>
+    <span class="badge">v1.0</span>
+  </div>
+
+  <div class="current-url">
+    <div class="url-label">Current Page</div>
+    <div class="url-text" id="currentUrl">Loading...</div>
+  </div>
+
+  <div class="scan-section">
+    <button class="scan-btn" id="scanBtn">🔍 Scan This Page</button>
+
+    <div class="input-row">
+      <input class="custom-input" id="customInput" placeholder="Or paste any URL / text to scan..." />
+      <button class="scan-btn" id="customScanBtn" style="background:#7C3AED; color:#fff;">Scan Custom Input</button>
+    </div>
+
+    <div class="result" id="result" style="display:none;"></div>
+  </div>
+
+  <script src="src/popup.js"></script>
+</body>
+</html>
